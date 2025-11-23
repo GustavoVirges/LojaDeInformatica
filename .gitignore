@@ -1,0 +1,15 @@
+﻿# Java
+*.class
+bin/
+build/
+out/
+target/
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
+# Sistema
+Thumbs.db
+.DS_Store
