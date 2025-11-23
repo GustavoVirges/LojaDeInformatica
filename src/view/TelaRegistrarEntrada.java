@@ -1,19 +1,18 @@
 package view;
-
 import model.*;
 import javax.swing.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class TelaRegistrarEntrada extends JDialog {
+    private final ControleEstoque controle;
+    private final DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    private final TelaLoja telaLoja;
 
-    private ControleEstoque controle;
-    private DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-
-    public TelaRegistrarEntrada(JFrame parent, ControleEstoque controle) {
+    public TelaRegistrarEntrada(JFrame parent, ControleEstoque controle, TelaLoja telaLoja) {
         super(parent, "Registrar Entrada", true);
         this.controle = controle;
-
+        this.telaLoja = telaLoja;
         setSize(500, 330);
         setLayout(null);
         setLocationRelativeTo(parent);
@@ -30,18 +29,10 @@ public class TelaRegistrarEntrada extends JDialog {
 
         JButton btnRegistrar = new JButton("Registrar");
 
-        lblProduto.setBounds(20, 20, 150, 25);
-        txtProduto.setBounds(170, 20, 300, 25);
-
-        lblQtd.setBounds(20, 60, 150, 25);
-        txtQtd.setBounds(170, 60, 300, 25);
-
-        lblValor.setBounds(20, 100, 150, 25);
-        txtValor.setBounds(170, 100, 300, 25);
-
-        lblData.setBounds(20, 140, 150, 25);
-        txtData.setBounds(170, 140, 300, 25);
-
+        lblProduto.setBounds(20, 20, 150, 25); txtProduto.setBounds(170, 20, 300, 25);
+        lblQtd.setBounds(20, 60, 150, 25); txtQtd.setBounds(170, 60, 300, 25);
+        lblValor.setBounds(20, 100, 150, 25); txtValor.setBounds(170, 100, 300, 25);
+        lblData.setBounds(20, 140, 150, 25); txtData.setBounds(170, 140, 300, 25);
         btnRegistrar.setBounds(170, 190, 120, 30);
 
         add(lblProduto); add(txtProduto);
@@ -65,10 +56,10 @@ public class TelaRegistrarEntrada extends JDialog {
 
                 EntradaProduto entrada = new EntradaProduto(valor, data, qtd, p, null);
                 controle.registrarMovimento(entrada);
+                JOptionPane.showMessageDialog(this, "Entrada registrada com sucesso.");
 
-                JOptionPane.showMessageDialog(this, "Entrada registrada.");
+                telaLoja.carregarProdutosNaTabela();
                 dispose();
-
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, "Erro: " + ex.getMessage());
             }
